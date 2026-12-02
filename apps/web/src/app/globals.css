@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NexForge AI — Design Tokens
+   Tier 1 primitives live in :root, semantic tokens reference them.
+   Theme switch = [data-theme="light"] on <html>.
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --nf-bg: #060910;
+  --nf-surface: #0b111d;
+  --nf-elevated: #101828;
+  --nf-overlay: #131c2c;
+  --nf-line: #1a2334;
+  --nf-line-strong: #26314a;
+
+  --nf-ink: #e9edf6;
+  --nf-muted: #9aa7bf;
+  --nf-subtle: #67738d;
+
+  --nf-brand: #3d7bff;
+  --nf-brand-strong: #6ba0ff;
+  --nf-brand-soft: rgba(61, 123, 255, 0.14);
+  --nf-accent: #22d3ee;
+
+  --nf-success: #34d399;
+  --nf-success-soft: rgba(52, 211, 153, 0.12);
+  --nf-warn: #fbbf24;
+  --nf-warn-soft: rgba(251, 191, 36, 0.12);
+  --nf-danger: #f87171;
+  --nf-danger-soft: rgba(248, 113, 113, 0.12);
+  --nf-info: #60a5fa;
+  --nf-info-soft: rgba(96, 165, 250, 0.12);
+
+  --nf-chart-1: #3d7bff;
+  --nf-chart-2: #22d3ee;
+  --nf-chart-3: #a78bfa;
+  --nf-chart-4: #34d399;
+  --nf-chart-5: #fbbf24;
+
+  --nf-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 14px 34px -20px rgba(0, 0, 0, 0.9);
+  --nf-shadow-pop: 0 24px 60px -24px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+
+
+  /* RGB channels for Tailwind alpha support */
+  --nf-bg-rgb: 6 9 16;
+  --nf-surface-rgb: 11 17 29;
+  --nf-elevated-rgb: 16 24 40;
+  --nf-overlay-rgb: 19 28 44;
+  --nf-line-rgb: 26 35 52;
+  --nf-line-strong-rgb: 38 49 74;
+  --nf-ink-rgb: 233 237 246;
+  --nf-muted-rgb: 154 167 191;
+  --nf-subtle-rgb: 103 115 141;
+  --nf-brand-rgb: 61 123 255;
+  --nf-brand-strong-rgb: 107 160 255;
+  --nf-accent-rgb: 34 211 238;
+  --nf-success-rgb: 52 211 153;
+  --nf-warn-rgb: 251 191 36;
+  --nf-danger-rgb: 248 113 113;
+  --nf-info-rgb: 96 165 250;
+  --nf-chart-1-rgb: 61 123 255;
+  --nf-chart-2-rgb: 34 211 238;
+  --nf-chart-3-rgb: 167 139 250;
+  --nf-chart-4-rgb: 52 211 153;
+  --nf-chart-5-rgb: 251 191 36;
+
+  --nf-grid-line: rgba(148, 163, 184, 0.05);
+  --nf-glow: radial-gradient(
+    60% 60% at 50% 0%,
+    rgba(61, 123, 255, 0.1) 0%,
+    transparent 70%
+  );
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --nf-bg: #f6f7fa;
+  --nf-surface: #ffffff;
+  --nf-elevated: #f1f4f9;
+  --nf-overlay: #ffffff;
+  --nf-line: #e4e8f0;
+  --nf-line-strong: #ccd4e2;
+
+  --nf-ink: #0b1220;
+  --nf-muted: #55617a;
+  --nf-subtle: #8892a6;
+
+  --nf-brand: #2563eb;
+  --nf-brand-strong: #1d4ed8;
+  --nf-brand-soft: rgba(37, 99, 235, 0.09);
+  --nf-accent: #0891b2;
+
+  --nf-success: #059669;
+  --nf-success-soft: rgba(5, 150, 105, 0.09);
+  --nf-warn: #b45309;
+  --nf-warn-soft: rgba(180, 83, 9, 0.09);
+  --nf-danger: #dc2626;
+  --nf-danger-soft: rgba(220, 38, 38, 0.08);
+  --nf-info: #2563eb;
+  --nf-info-soft: rgba(37, 99, 235, 0.08);
+
+  --nf-chart-1: #2563eb;
+  --nf-chart-2: #0891b2;
+  --nf-chart-3: #7c3aed;
+  --nf-chart-4: #059669;
+  --nf-chart-5: #b45309;
+
+  --nf-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04),
+    0 10px 28px -18px rgba(16, 24, 40, 0.14);
+  --nf-shadow-pop: 0 20px 48px -20px rgba(16, 24, 40, 0.18),
+    0 1px 2px rgba(16, 24, 40, 0.06);
+
+
+  /* RGB channels for Tailwind alpha support */
+  --nf-bg-rgb: 246 247 250;
+  --nf-surface-rgb: 255 255 255;
+  --nf-elevated-rgb: 241 244 249;
+  --nf-overlay-rgb: 255 255 255;
+  --nf-line-rgb: 228 232 240;
+  --nf-line-strong-rgb: 204 212 226;
+  --nf-ink-rgb: 11 18 32;
+  --nf-muted-rgb: 85 97 122;
+  --nf-subtle-rgb: 136 146 166;
+  --nf-brand-rgb: 37 99 235;
+  --nf-brand-strong-rgb: 29 78 216;
+  --nf-accent-rgb: 8 145 178;
+  --nf-success-rgb: 5 150 105;
+  --nf-warn-rgb: 180 83 9;
+  --nf-danger-rgb: 220 38 38;
+  --nf-info-rgb: 37 99 235;
+  --nf-chart-1-rgb: 37 99 235;
+  --nf-chart-2-rgb: 8 145 178;
+  --nf-chart-3-rgb: 124 58 237;
+  --nf-chart-4-rgb: 5 150 105;
+  --nf-chart-5-rgb: 180 83 9;
+
+  --nf-grid-line: rgba(15, 23, 42, 0.045);
+  --nf-glow: radial-gradient(
+    60% 60% at 50% 0%,
+    rgba(37, 99, 235, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--nf-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--nf-bg);
+    color: var(--nf-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--nf-brand-soft);
+    color: var(--nf-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nf-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Tabular figures everywhere numbers matter */
+  .tnum,
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--nf-line-strong);
+    border-radius: 999px;
+    border: 2px solid var(--nf-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--nf-subtle);
+  }
+}
+
+@layer components {
+  .nf-card {
+    @apply rounded-xl2 border border-line bg-surface shadow-card;
+  }
+
+  .nf-panel-header {
+    @apply flex items-start justify-between gap-4 px-5 pb-3 pt-4;
+  }
+
+  .nf-eyebrow {
+    @apply text-2xs font-medium uppercase tracking-[0.12em] text-subtle;
+  }
+
+  .nf-label {
+    @apply text-[12.5px] font-medium text-muted;
+  }
+
+  .nf-link {
+    @apply text-[12px] font-medium text-brand transition-colors hover:text-brand-strong;
+  }
+
+  .nf-icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-muted transition-colors hover:border-line hover:bg-elevated hover:text-ink;
+  }
+
+  .nf-skeleton {
+    @apply relative overflow-hidden rounded-md bg-elevated;
+  }
+  .nf-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--nf-line) 45%,
+      transparent
+    );
+    animation: shimmer 1.8s infinite;
+  }
+
+  .nf-scroll-fade {
+    mask-image: linear-gradient(to bottom, black 92%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .nf-bg-grid {
+    background-image: linear-gradient(var(--nf-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--nf-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .nf-text-gradient {
+    background: linear-gradient(
+      92deg,
+      var(--nf-ink) 10%,
+      var(--nf-brand-strong) 70%,
+      var(--nf-accent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
