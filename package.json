@@ -14,5 +14,8 @@
     "start": "npm run start -w @nexforge/web",
     "sync:site": "node scripts/sync-site.mjs",
     "clean": "node -e \"require('fs').rmSync('apps/web/.next',{recursive:true,force:true})\""
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

@@ -1,13 +1,19 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
+
   /**
-   * Keep the runtime dependencies traceable so the Netlify adapter bundles
-   * exactly what the server routes need (crypto, fs, path).
+   * In an npm workspace, server bundles must trace from the monorepo root so
+   * hoisted dependencies (including Next's own compiled internals) are
+   * included in the serverless function.
+   *
+   * Pointing this at `apps/web` instead caused Vercel functions to fail with
+   * `Cannot find module 'next/dist/compiled/source-map'`.
    */
-  outputFileTracingRoot: __dirname,
+  outputFileTracingRoot: path.join(__dirname, "../.."),
 
   /**
    * The marketing site owns `/`. It is plain static HTML copied from the
