@@ -7,11 +7,12 @@
     "apps/*"
   ],
   "scripts": {
-    "predev": "node scripts/sync-site.mjs",
+    "predev": "node scripts/sync-site.mjs && node scripts/dev-clean.mjs",
     "dev": "npm run dev -w @nexforge/web",
     "prebuild": "node scripts/sync-site.mjs",
     "build": "npm run build -w @nexforge/web",
     "start": "npm run start -w @nexforge/web",
-    "sync:site": "node scripts/sync-site.mjs"
+    "sync:site": "node scripts/sync-site.mjs",
+    "clean": "node -e \"require('fs').rmSync('apps/web/.next',{recursive:true,force:true})\""
   }
 }
