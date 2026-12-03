@@ -14,7 +14,7 @@ export default function NotFound() {
         </p>
         <div className="mt-5 flex items-center justify-center gap-2">
           <Link
-            href="/"
+            href="/dashboard"
             className="rounded-lg bg-brand px-3.5 py-2 text-[12.5px] font-medium text-white transition-colors hover:bg-brand-strong"
           >
             Back to Command Center

@@ -69,8 +69,9 @@ The interface is built around three ideas:
 
 | Surface | Route | What it does |
 | :-- | :-- | :-- |
+| **Marketing site** | `/` | Public one-page site: hero, platform capabilities, how it works, pricing, demo CTA. Light + dark themes. No auth required |
 | **Sign in** | `/login` | Branded enterprise login with validation, password reveal and demo credentials |
-| **Command Center** | `/` | Platform KPIs, BRD→deployment pipeline, agent timeline, projects, approvals, cost, coverage, security |
+| **Command Center** | `/dashboard` | Platform KPIs, BRD→deployment pipeline, agent timeline, projects, approvals, cost, coverage, security |
 | **Projects** | `/projects` | Delivery portfolio with status, progress and ownership |
 | **Create project** | `/projects/new` | 5-step wizard: details → BRD → technology → deployment → review |
 | **Workflows** | `/runs` | 18-workflow library, templates, executions, versions, analytics, settings |
@@ -144,6 +145,32 @@ The interface is built around three ideas:
 </table>
 
 ---
+
+## Public site vs. application
+
+The repository ships two surfaces from one server:
+
+| Surface | Path | Auth | Source |
+| :-- | :-- | :-- | :-- |
+| Marketing site | `/` | Public | `site/` — plain HTML, CSS and JS. No framework, no build step |
+| Application | `/dashboard`, `/admin`, `/builds`, … | Required | `apps/web/src` — Next.js |
+
+`/` and `/site/*` are treated exactly like `/login` in the middleware: reachable without a session. Everything else redirects to `/login?next=…`.
+
+**Editing the site.** Change files in `site/` — that is the single source of truth:
+
+```
+site/
+├── index.html    one-page structure
+├── site.css      design tokens + light/dark themes
+└── site.js       mobile nav, theme toggle, step carousel, billing switch
+```
+
+`scripts/sync-site.mjs` copies `site/` into `apps/web/public/site` before `dev` and `build`, and Next rewrites `/` to that static page. The generated copy is git-ignored.
+
+```bash
+npm run sync:site   # re-copy without restarting
+```
 
 ## Getting started
 

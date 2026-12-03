@@ -23,7 +23,7 @@ export function ModuleGuard({ children }: { children: React.ReactNode }) {
 
   const match = configured.find((module) => {
     const route = module.route.split("?")[0];
-    if (route === "/") return pathname === "/";
+    if (route === "/dashboard") return pathname === "/dashboard";
     return pathname === route || pathname.startsWith(`${route}/`);
   });
 
@@ -48,7 +48,7 @@ export function ModuleGuard({ children }: { children: React.ReactNode }) {
           </p>
           <div className="mt-4 flex items-center justify-center gap-2">
             <Link
-              href="/"
+              href="/dashboard"
               className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[12px] font-medium text-white transition-colors hover:bg-brand-strong"
             >
               Go to dashboard

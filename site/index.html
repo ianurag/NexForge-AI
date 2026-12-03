@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NexForge AI — Build Enterprise Applications with Multi-Agent AI</title>
+    <meta
+      name="description"
+      content="NexForge AI is a governed, multi-agent software factory. Turn business requirements into production-ready applications — from BRD ingestion to deployment."
+    />
+    <meta name="theme-color" content="#060910" />
+    <meta property="og:title" content="NexForge AI — The Autonomous Software Factory" />
+    <meta
+      property="og:description"
+      content="Build enterprise applications with multi-agent AI. Governed SDLC automation from requirement to production."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site/site.css" />
+    <script>
+      /* Apply the saved theme before paint to avoid a flash of the wrong theme. */
+      (function () {
+        try {
+          var saved = localStorage.getItem("nf-site-theme");
+          var theme =
+            saved ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ───────────────────────── header ───────────────────────── -->
+    <header class="nav" id="top">
+      <div class="shell nav-inner">
+        <a class="brand" href="#top" aria-label="NexForge AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6BA0FF" />
+                  <stop offset="100%" stop-color="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M5 19V5h3.2l7.6 9.4V5H19v14h-3.2L8.2 9.6V19H5Z"
+                fill="url(#brandGrad)"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">NexForge <em>AI</em></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#top" class="is-active">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#demo">Demo</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light theme"
+            title="Switch theme"
+          >
+            <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+            </svg>
+          </button>
+
+          <a class="btn btn-ghost btn-sm" href="/login">Sign In</a>
+          <a class="btn btn-primary btn-sm" href="/login?next=%2Fdashboard">
+            Try Demo <span aria-hidden="true">→</span>
+          </a>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Demo</a>
+        <a href="/login">Sign In</a>
+        <a class="btn btn-primary btn-sm" href="/login?next=%2Fdashboard">Try Demo →</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ───────────────────────── hero ───────────────────────── -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <span class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              AI-Powered SDLC Automation Platform
+            </span>
+
+            <h1>
+              Build Enterprise<br />
+              Applications with<br />
+              <span class="grad">Multi-Agent AI</span>
+            </h1>
+
+            <p class="lede">
+              Turn business requirements into production-ready applications with
+              a governed, multi-agent, end-to-end software development lifecycle —
+              from BRD to deployment.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="/login?next=%2Fdashboard">
+                Try Interactive Demo <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-outline" href="#pricing">
+                <span class="play" aria-hidden="true"></span>
+                View Pricing
+              </a>
+            </div>
+
+            <ul class="checks">
+              <li>Multi-Agent Orchestration</li>
+              <li>Enterprise Guardrails</li>
+              <li>Build to Deploy</li>
+            </ul>
+          </div>
+
+          <!-- product preview -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="app-frame">
+              <div class="app-chrome">
+                <span class="app-logo">
+                  <svg viewBox="0 0 24 24" width="14" height="14">
+                    <path
+                      d="M5 19V5h3.2l7.6 9.4V5H19v14h-3.2L8.2 9.6V19H5Z"
+                      fill="#6BA0FF"
+                    />
+                  </svg>
+                  NexForge AI
+                </span>
+                <span class="app-chrome-actions">
+                  <span class="dot"></span>
+                  <img src="/profile/anurag.jpg" alt="" width="18" height="18" />
+                </span>
+              </div>
+
+              <div class="app-body">
+                <aside class="app-side">
+                  <span class="side-item is-on">Dashboard</span>
+                  <span class="side-item">Projects</span>
+                  <span class="side-item">Workflows</span>
+                  <span class="side-item">Agents</span>
+                  <span class="side-item">Approvals</span>
+                  <span class="side-item">Audits</span>
+                  <span class="side-item">Deployments</span>
+                  <span class="side-item">Reports</span>
+                  <span class="side-item">Admin</span>
+                </aside>
+
+                <div class="app-main">
+                  <div class="app-head">
+                    <div>
+                      <p class="app-title">Dashboard</p>
+                      <p class="app-sub">End-to-end SDLC with AI agents</p>
+                    </div>
+                  </div>
+
+                  <div class="app-kpis">
+                    <div class="app-kpi">
+                      <span class="kpi-ico">◎</span>
+                      <span class="kpi-label">Active Projects</span>
+                      <span class="kpi-value">24 <i>↗ +3%</i></span>
+                    </div>
+                    <div class="app-kpi">
+                      <span class="kpi-ico">◔</span>
+                      <span class="kpi-label">Running Workflows</span>
+                      <span class="kpi-value">8</span>
+                    </div>
+                    <div class="app-kpi">
+                      <span class="kpi-ico">✓</span>
+                      <span class="kpi-label">Build Success</span>
+                      <span class="kpi-value">96.8%</span>
+                    </div>
+                    <div class="app-kpi">
+                      <span class="kpi-ico">▦</span>
+                      <span class="kpi-label">Deployments</span>
+                      <span class="kpi-value">32</span>
+                    </div>
+                  </div>
+
+                  <div class="app-panels">
+                    <div class="app-panel">
+                      <p class="panel-title">SDLC Progress</p>
+                      <div class="app-donut">
+                        <svg viewBox="0 0 100 100" width="86" height="86">
+                          <circle cx="50" cy="50" r="38" fill="none" stroke="#131c2c" stroke-width="12" />
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="38"
+                            fill="none"
+                            stroke="#22c55e"
+                            stroke-width="12"
+                            stroke-linecap="round"
+                            stroke-dasharray="186 52"
+                            transform="rotate(-90 50 50)"
+                          />
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="38"
+                            fill="none"
+                            stroke="#3d7bff"
+                            stroke-width="12"
+                            stroke-linecap="round"
+                            stroke-dasharray="29 209"
+                            stroke-dashoffset="-186"
+                            transform="rotate(-90 50 50)"
+                          />
+                        </svg>
+                        <span class="donut-mid">78%<i>Completed</i></span>
+                      </div>
+                      <ul class="legend">
+                        <li><i class="sw sw-green"></i>Completed <b>78%</b></li>
+                        <li><i class="sw sw-blue"></i>In Progress <b>12%</b></li>
+                        <li><i class="sw sw-amber"></i>Blocked <b>5%</b></li>
+                        <li><i class="sw sw-grey"></i>Not Started <b>5%</b></li>
+                      </ul>
+                    </div>
+
+                    <div class="app-panel">
+                      <p class="panel-title">Recent Activity</p>
+                      <ul class="activity">
+                        <li>
+                          <i class="sw sw-blue"></i>
+                          <span>Release deployed to Production</span>
+                          <time>5 min ago</time>
+                        </li>
+                        <li>
+                          <i class="sw sw-green"></i>
+                          <span>Build completed successfully</span>
+                          <time>12 min ago</time>
+                        </li>
+                        <li>
+                          <i class="sw sw-green"></i>
+                          <span>PR approval received</span>
+                          <time>27 min ago</time>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── stats strip ───────────────────────── -->
+      <section class="stats" aria-label="Platform impact">
+        <div class="shell stats-grid">
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 5.5a3 3 0 0 1 0 5.6M18 20c0-2.2-.8-4.2-2-5.6"/></svg>
+            </span>
+            <div>
+              <p class="stat-value">10x</p>
+              <p class="stat-label">Faster Delivery</p>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <div>
+              <p class="stat-value">50%</p>
+              <p class="stat-label">Lower Development Cost</p>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <p class="stat-value">98%+</p>
+              <p class="stat-label">Quality &amp; Compliance</p>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5h6v2M4 12h16"/></svg>
+            </span>
+            <div>
+              <p class="stat-value">End-to-End</p>
+              <p class="stat-label">From Requirement to Production</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── capabilities ───────────────────────── -->
+      <section class="section" id="features">
+        <div class="shell">
+          <header class="section-head">
+            <h2>Platform Capabilities</h2>
+            <p>
+              A complete, governed and configurable AI platform for enterprise
+              application development.
+            </p>
+          </header>
+
+          <div class="cards">
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3Z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>
+              </span>
+              <h3>Multi-Agent Ecosystem</h3>
+              <p>Specialised AI agents for analysis, design, development, testing and deployment.</p>
+            </article>
+
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7 8.2l3.8 7.6M17 8.2l-3.8 7.6"/></svg>
+              </span>
+              <h3>Configurable SDLC</h3>
+              <p>Prebuilt and custom workflows for your organisation's development lifecycle.</p>
+            </article>
+
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.4-3.4"/></svg>
+              </span>
+              <h3>Guardrails &amp; Governance</h3>
+              <p>Built-in policies, approvals, quality gates and compliance controls.</p>
+            </article>
+
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 5.7.4l2.6-2.6a4 4 0 0 0-5.7-5.7L11.3 6.4"/><path d="M14 11a4 4 0 0 0-5.7-.4l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>
+              </span>
+              <h3>Enterprise Integrations</h3>
+              <p>Connect with GitHub, Jira, CI/CD, Cloud platforms and more.</p>
+            </article>
+
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+              </span>
+              <h3>Build &amp; Deploy</h3>
+              <p>Automated build, test and one-click deployments to your environments.</p>
+            </article>
+
+            <article class="card">
+              <span class="card-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              </span>
+              <h3>Reporting &amp; Insights</h3>
+              <p>Real-time delivery, quality, cost and agent performance analytics.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── how it works ───────────────────────── -->
+      <section class="section section-alt" id="how">
+        <div class="shell how-grid">
+          <header class="how-head">
+            <h2>How It Works</h2>
+            <p>
+              From a business requirement to a deployed application in a few
+              guided steps.
+            </p>
+            <p class="how-progress" aria-hidden="true">
+              <span class="how-current" id="howCurrent">01</span>
+              <span class="how-sep">/</span>
+              <span class="how-total">04</span>
+            </p>
+          </header>
+
+          <div
+            class="how-carousel"
+            id="howCarousel"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="How NexForge works"
+          >
+            <ol class="steps">
+              <li class="step is-on" data-step="0">
+                <button class="step-btn" type="button" aria-pressed="true">
+                  <span class="step-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                  </span>
+                </button>
+                <div class="step-text">
+                  <p class="step-title">1. Ingest BRD</p>
+                  <p class="step-desc">Upload or describe your requirements</p>
+                </div>
+              </li>
+
+              <li class="arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </li>
+
+              <li class="step" data-step="1">
+                <button class="step-btn" type="button" aria-pressed="false">
+                  <span class="step-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg>
+                  </span>
+                </button>
+                <div class="step-text">
+                  <p class="step-title">2. Orchestrate</p>
+                  <p class="step-desc">AI agents plan and execute the SDLC</p>
+                </div>
+              </li>
+
+              <li class="arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </li>
+
+              <li class="step" data-step="2">
+                <button class="step-btn" type="button" aria-pressed="false">
+                  <span class="step-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+                  </span>
+                </button>
+                <div class="step-text">
+                  <p class="step-title">3. Build &amp; Test</p>
+                  <p class="step-desc">Generate, review and test the application</p>
+                </div>
+              </li>
+
+              <li class="arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </li>
+
+              <li class="step" data-step="3">
+                <button class="step-btn" type="button" aria-pressed="false">
+                  <span class="step-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 5 5 8a5 5 0 0 1-10 0c0-3 2-6 5-8Z"/><circle cx="12" cy="12" r="1.6"/></svg>
+                  </span>
+                </button>
+                <div class="step-text">
+                  <p class="step-title">4. Deploy</p>
+                  <p class="step-desc">Package and deploy to your environment</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── pricing ───────────────────────── -->
+      <section class="section" id="pricing">
+        <div class="shell">
+          <div class="pricing-head">
+            <div>
+              <h2>Pricing</h2>
+              <p>Choose a plan that fits your team. Start free, scale as you grow.</p>
+            </div>
+
+            <div class="billing" role="group" aria-label="Billing period">
+              <button type="button" class="billing-btn is-on" data-period="monthly" aria-pressed="true">
+                Monthly
+              </button>
+              <button type="button" class="billing-btn" data-period="annual" aria-pressed="false">
+                Annual <span class="save">Save 20%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="plans">
+            <article class="plan">
+              <span class="plan-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+              </span>
+              <h3>Free</h3>
+              <p class="plan-sub">Explore the platform with core capabilities.</p>
+              <p class="price"><span class="amount" data-monthly="$0" data-annual="$0">$0</span><span class="per">/ month</span></p>
+              <ul class="plan-list">
+                <li>1 project</li>
+                <li>Standard agent templates</li>
+                <li>Community support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="/login">Get Started</a>
+            </article>
+
+            <article class="plan">
+              <span class="plan-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20V9l5 2V9l5 2V9l5 2v9"/><path d="M3 20h18M4 9l8-5 8 5"/></svg>
+              </span>
+              <h3>Team</h3>
+              <p class="plan-sub">For small teams building multiple applications.</p>
+              <p class="price"><span class="amount" data-monthly="$49" data-annual="$39">$49</span><span class="per">/ month</span></p>
+              <ul class="plan-list">
+                <li>Up to 10 projects</li>
+                <li>Full agent library</li>
+                <li>Integrations (GitHub, Jira)</li>
+                <li>Email support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="/login">Start Team Plan</a>
+            </article>
+
+            <article class="plan plan-featured">
+              <span class="plan-badge">Most Popular</span>
+              <span class="plan-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3M4 13h16"/></svg>
+              </span>
+              <h3>Business</h3>
+              <p class="plan-sub">For growing organisations with governance needs.</p>
+              <p class="price"><span class="amount" data-monthly="$199" data-annual="$159">$199</span><span class="per">/ month</span></p>
+              <ul class="plan-list">
+                <li>Up to 50 projects</li>
+                <li>Custom workflows &amp; agents</li>
+                <li>Advanced guardrails &amp; approvals</li>
+                <li>Role-based access (RBAC)</li>
+                <li>Priority support</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="/login">Start Business Plan</a>
+            </article>
+
+            <article class="plan">
+              <span class="plan-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+              </span>
+              <h3>Enterprise</h3>
+              <p class="plan-sub">For large enterprises with advanced security and scale.</p>
+              <p class="price"><span class="amount amount-text">Custom Pricing</span></p>
+              <ul class="plan-list">
+                <li>Unlimited projects</li>
+                <li>SSO / SAML / OAuth</li>
+                <li>Dedicated AI &amp; infrastructure</li>
+                <li>SLA and premium support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="/login">Contact Sales</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── demo cta ───────────────────────── -->
+      <section class="section" id="demo">
+        <div class="shell">
+          <div class="cta-band">
+            <span class="cta-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M10 9l5 2.5-5 2.5V9Z"/></svg>
+            </span>
+            <div class="cta-copy">
+              <h2>See NexForge AI in Action</h2>
+              <p>Explore a complete example — from BRD to a live deployed application.</p>
+            </div>
+            <a class="btn btn-primary btn-lg" href="/login?next=%2Fdashboard">
+              Launch Interactive Demo <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="NexForge AI home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <defs>
+                  <linearGradient id="footerGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6BA0FF" />
+                    <stop offset="100%" stop-color="#22D3EE" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M5 19V5h3.2l7.6 9.4V5H19v14h-3.2L8.2 9.6V19H5Z"
+                  fill="url(#footerGrad)"
+                />
+              </svg>
+            </span>
+            <span class="brand-text">NexForge <em>AI</em></span>
+          </a>
+          <p>The autonomous software factory.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/login">Sign In</a>
+        </nav>
+
+        <p class="footer-copy">© <span id="year">2026</span> Northwind Labs</p>
+      </div>
+    </footer>
+
+    <script src="/site/site.js" defer></script>
+  </body>
+</html>

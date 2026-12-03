@@ -7,7 +7,7 @@ export type NavItem = {
 };
 
 export const primaryNav: NavItem[] = [
-  { href: "/", label: "Dashboard", icon: "dashboard", description: "Command Center" },
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard", description: "Command Center" },
   { href: "/projects", label: "Projects", icon: "folder", description: "Portfolio of BRD-to-deployment projects" },
   { href: "/runs", label: "Workflows", icon: "workflow", description: "Live and historical agent runs" },
   { href: "/agents", label: "Agents", icon: "bot", description: "Agent registry and configuration" },

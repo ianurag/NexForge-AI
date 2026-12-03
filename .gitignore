@@ -21,6 +21,9 @@ dist/
 .data/
 *.local.json
 
+# generated: site/ is the source, this is the copy Next serves
+apps/web/public/site/
+
 # logs
 *.log
 npm-debug.log*

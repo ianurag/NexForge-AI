@@ -2,8 +2,24 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "nf_session";
 
-const PUBLIC_PATHS = ["/login", "/logout"];
-const PUBLIC_PREFIXES = ["/api/auth/", "/_next", "/profile/", "/favicon", "/icon.svg"];
+/**
+ * Routes reachable without a session.
+ *
+ * `/` is the public marketing site (plain static HTML served from `public/site`)
+ * and `/site/*` are its assets — neither is part of the authenticated product,
+ * exactly like `/login` and `/logout`.
+ */
+const PUBLIC_PATHS = ["/", "/login", "/logout"];
+const PUBLIC_PREFIXES = [
+  "/api/auth/",
+  "/_next",
+  "/profile/",
+  "/site",
+  "/favicon",
+  "/icon.svg",
+  "/robots.txt",
+  "/sitemap.xml",
+];
 
 /**
  * Server-side route protection.
@@ -18,15 +34,13 @@ const PUBLIC_PREFIXES = ["/api/auth/", "/_next", "/profile/", "/favicon", "/icon
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (PUBLIC_PATHS.includes(pathname)) {
-    // Authenticated users never see the login screen.
-    if (pathname === "/login" && request.cookies.get(SESSION_COOKIE)?.value) {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
-    return NextResponse.next();
-  }
+  const isPublicPage = PUBLIC_PATHS.includes(pathname);
 
-  if (PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+  if (isPublicPage || PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+    // Authenticated users never see the sign-in screen.
+    if (pathname === "/login" && request.cookies.get(SESSION_COOKIE)?.value) {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
     return NextResponse.next();
   }
 
@@ -66,6 +80,6 @@ export const config = {
      * Run on everything except static assets. API routes other than auth still
      * pass through (they return 401 themselves).
      */
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|profile/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|profile/|site/).*)",
   ],
 };

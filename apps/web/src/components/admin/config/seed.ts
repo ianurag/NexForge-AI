@@ -1802,7 +1802,7 @@ const accessPolicies: AccessPolicy[] = [
 ];
 
 const modules: ModuleRecord[] = [
-  { id: "mod-dashboard", name: "Dashboard", label: "Dashboard", icon: "dashboard", order: 1, parent: null, route: "/", enabled: true, visibleRoles: [], featureFlag: "nav.dashboard", maintenance: false },
+  { id: "mod-dashboard", name: "Dashboard", label: "Dashboard", icon: "dashboard", order: 1, parent: null, route: "/dashboard", enabled: true, visibleRoles: [], featureFlag: "nav.dashboard", maintenance: false },
   { id: "mod-projects", name: "Projects", label: "Projects", icon: "folder", order: 2, parent: null, route: "/projects", enabled: true, visibleRoles: [], featureFlag: "nav.projects", maintenance: false },
   { id: "mod-workflows", name: "Workflows", label: "Workflows", icon: "workflow", order: 3, parent: null, route: "/runs", enabled: true, visibleRoles: [], featureFlag: "nav.workflows", maintenance: false },
   { id: "mod-agents", name: "Agents", label: "Agents", icon: "bot", order: 4, parent: null, route: "/agents", enabled: true, visibleRoles: [], featureFlag: "nav.agents", maintenance: false },
@@ -1932,7 +1932,7 @@ const general: GeneralSettings = {
   currency: "USD",
   supportEmail: "platform-support@northwind.io",
   baseUrl: "https://nexforge.northwind.io",
-  landingPage: "/",
+  landingPage: "/dashboard",
 };
 
 const branding: BrandingSettings = {

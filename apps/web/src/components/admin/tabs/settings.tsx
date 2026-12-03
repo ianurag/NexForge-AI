@@ -358,7 +358,7 @@ export function SettingsTab() {
                     value={general.landingPage}
                     onChange={(value) => setGeneral({ ...general, landingPage: value })}
                     options={[
-                      { value: "/", label: "Dashboard" },
+                      { value: "/dashboard", label: "Dashboard" },
                       { value: "/projects", label: "Projects" },
                       { value: "/runs", label: "Workflows" },
                       { value: "/reports", label: "Reports" },

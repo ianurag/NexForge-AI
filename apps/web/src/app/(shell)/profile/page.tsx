@@ -186,10 +186,10 @@ function ProfileContent() {
                 </div>
                 <Field label="Default landing page">
                   <Select
-                    value="/"
+                    value="/dashboard"
                     onChange={() => undefined}
                     options={[
-                      { value: "/", label: "Dashboard" },
+                      { value: "/dashboard", label: "Dashboard" },
                       { value: "/projects", label: "Projects" },
                       { value: "/runs", label: "Workflows" },
                     ]}

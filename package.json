@@ -7,8 +7,11 @@
     "apps/*"
   ],
   "scripts": {
+    "predev": "node scripts/sync-site.mjs",
     "dev": "npm run dev -w @nexforge/web",
+    "prebuild": "node scripts/sync-site.mjs",
     "build": "npm run build -w @nexforge/web",
-    "start": "npm run start -w @nexforge/web"
+    "start": "npm run start -w @nexforge/web",
+    "sync:site": "node scripts/sync-site.mjs"
   }
 }

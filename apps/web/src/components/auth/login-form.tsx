@@ -52,7 +52,7 @@ export function LoginForm() {
   const [pending, setPending] = useState<"password" | "sso" | "google" | null>(null);
 
   const nextParam = params.get("next");
-  const target = safeRedirectTarget(nextParam) ?? "/";
+  const target = safeRedirectTarget(nextParam) ?? "/dashboard";
   const reason = params.get("reason");
 
   useEffect(() => {
