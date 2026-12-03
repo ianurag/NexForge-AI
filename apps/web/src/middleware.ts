@@ -13,7 +13,8 @@ const PUBLIC_PATHS = ["/", "/login", "/logout"];
 const PUBLIC_PREFIXES = [
   "/api/auth/",
   "/_next",
-  "/profile/",
+  "/avatars/",
+  "/site-images/",
   "/site",
   "/favicon",
   "/icon.svg",
@@ -80,6 +81,6 @@ export const config = {
      * Run on everything except static assets. API routes other than auth still
      * pass through (they return 401 themselves).
      */
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|profile/|site/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|avatars/|site-images/|site/).*)",
   ],
 };

@@ -106,7 +106,7 @@ export const demoAccount = {
     roleId: "role-super-admin",
     department: "Platform",
     initials: "AC",
-    avatarUrl: "/profile/anurag.jpg",
+    avatarUrl: "/avatars/anurag.jpg",
     accountStatus: "active" as const,
     mfaEnabled: false,
     lastLogin: "—",

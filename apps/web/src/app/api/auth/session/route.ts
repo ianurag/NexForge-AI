@@ -38,7 +38,7 @@ export async function GET(request: Request) {
           .slice(0, 2)
           .map((part) => part[0]?.toUpperCase() ?? "")
           .join(""),
-        avatarUrl: "/profile/anurag.jpg",
+        avatarUrl: "/avatars/anurag.jpg",
         accountStatus: "active",
         mfaEnabled: false,
         lastLogin: "—",
