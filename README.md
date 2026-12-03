@@ -157,6 +157,10 @@ The repository ships two surfaces from one server:
 
 `/` and `/site/*` are treated exactly like `/login` in the middleware: reachable without a session. Everything else redirects to `/login?next=…`.
 
+**Shared theme.** The site and the application read and write the same `nf-theme` key in `localStorage`. Dark is the default; switching on either surface carries the choice across the dashboard, admin and sign-in screens, and other open tabs follow via the `storage` event.
+
+**Two entry points.** The header's **Sign In** opens a clean `/login`. **Try Demo** links to `/login?demo=1&next=/dashboard`, which pre-fills `admin@admin.com` / `admin` so the visitor can sign in immediately — the form is never submitted automatically.
+
 **Editing the site.** Change files in `site/` — that is the single source of truth:
 
 ```

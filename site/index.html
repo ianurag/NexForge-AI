@@ -18,16 +18,14 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site/site.css" />
     <script>
-      /* Apply the saved theme before paint to avoid a flash of the wrong theme. */
+      /* Apply the saved theme before paint to avoid a flash of the wrong theme.
+         `nf-theme` is shared with the application so the choice follows the
+         user between the marketing site and the dashboard. Dark is default. */
       (function () {
         try {
-          var saved = localStorage.getItem("nf-site-theme");
-          var theme =
-            saved ||
-            (window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark");
-          document.documentElement.dataset.theme = theme;
+          var saved = localStorage.getItem("nf-theme");
+          document.documentElement.dataset.theme =
+            saved === "light" ? "light" : "dark";
         } catch (error) {
           document.documentElement.dataset.theme = "dark";
         }
@@ -84,7 +82,7 @@
           </button>
 
           <a class="btn btn-ghost btn-sm" href="/login">Sign In</a>
-          <a class="btn btn-primary btn-sm" href="/login?next=%2Fdashboard">
+          <a class="btn btn-primary btn-sm" href="/login?demo=1&amp;next=%2Fdashboard">
             Try Demo <span aria-hidden="true">→</span>
           </a>
           <button
@@ -106,7 +104,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#demo">Demo</a>
         <a href="/login">Sign In</a>
-        <a class="btn btn-primary btn-sm" href="/login?next=%2Fdashboard">Try Demo →</a>
+        <a class="btn btn-primary btn-sm" href="/login?demo=1&amp;next=%2Fdashboard">Try Demo →</a>
       </div>
     </header>
 
@@ -134,7 +132,7 @@
             </p>
 
             <div class="hero-cta">
-              <a class="btn btn-primary" href="/login?next=%2Fdashboard">
+              <a class="btn btn-primary" href="/login?demo=1&amp;next=%2Fdashboard">
                 Try Interactive Demo <span aria-hidden="true">→</span>
               </a>
               <a class="btn btn-outline" href="#pricing">
@@ -573,7 +571,7 @@
               <h2>See NexForge AI in Action</h2>
               <p>Explore a complete example — from BRD to a live deployed application.</p>
             </div>
-            <a class="btn btn-primary btn-lg" href="/login?next=%2Fdashboard">
+            <a class="btn btn-primary btn-lg" href="/login?demo=1&amp;next=%2Fdashboard">
               Launch Interactive Demo <span aria-hidden="true">→</span>
             </a>
           </div>

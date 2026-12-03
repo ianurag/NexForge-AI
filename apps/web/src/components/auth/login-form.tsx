@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 import { useAuth } from "@/lib/auth/context";
 import { safeRedirectTarget } from "@/lib/auth/guards";
+import { demoAccount } from "@/lib/auth/types";
 import { AuthLogo } from "./brand-panel";
 
 function GoogleMark() {
@@ -54,6 +55,7 @@ export function LoginForm() {
   const nextParam = params.get("next");
   const target = safeRedirectTarget(nextParam) ?? "/dashboard";
   const reason = params.get("reason");
+  const demoRequested = params.get("demo") === "1";
 
   useEffect(() => {
     if (reason === "expired") {
@@ -62,6 +64,18 @@ export function LoginForm() {
       setNotice("You have been signed out.");
     }
   }, [reason]);
+
+  /**
+   * The marketing site's "Try Demo" button links here with `?demo=1`, which
+   * pre-fills the demo credentials so the visitor can sign in with one click.
+   * Nothing is submitted automatically — the form still requires an action.
+   */
+  useEffect(() => {
+    if (!demoRequested) return;
+    setEmail(demoAccount.email);
+    setPassword(demoAccount.password);
+    setNotice("Demo credentials filled in — select Sign In to continue.");
+  }, [demoRequested]);
 
   /* Authenticated users never see the login screen. */
   useEffect(() => {

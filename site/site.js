@@ -114,7 +114,8 @@
       var next = root.dataset.theme === "light" ? "dark" : "light";
       root.dataset.theme = next;
       try {
-        localStorage.setItem("nf-site-theme", next);
+        /* Shared with the app so the theme follows the user across surfaces. */
+        localStorage.setItem("nf-theme", next);
       } catch (error) {
         /* storage unavailable — the theme still applies for this session */
       }
